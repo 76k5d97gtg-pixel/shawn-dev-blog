@@ -17,11 +17,11 @@ Do you export orders from one system and shipments from another, then check the 
 
 This example uses fictional data. Each row matches an order and product across two exports.
 
-| Order | Product | Units ordered | Units shipped | Result |
-| --- | --- | ---: | ---: | --- |
-| 1001 | MUG-BLUE | 2 | 2 | Match |
-| 1002 | BAG-BLACK | 5 | 4 | Quantity differs by 1 |
-| 1003 | PEN-RED | 3 | — | No shipment record found |
+| Order | Product   | Units ordered | Units shipped | Result                   |
+| ----- | --------- | ------------: | ------------: | ------------------------ |
+| 1001  | MUG-BLUE  |             2 |             2 | Match                    |
+| 1002  | BAG-BLACK |             5 |             4 | Quantity differs by 1    |
+| 1003  | PEN-RED   |             3 |             — | No shipment record found |
 
 In this example, only two rows need a closer look. A missing shipment record means the order wasn't found in the export. The next step is to check the shipment system.
 

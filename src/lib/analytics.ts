@@ -5,12 +5,14 @@
  * being embedded so malformed values cannot inject attributes or markup.
  */
 export const CLOUDFLARE_WEB_ANALYTICS_SCRIPT =
-  'https://static.cloudflareinsights.com/beacon.min.js';
+  "https://static.cloudflareinsights.com/beacon.min.js";
 
 const ANALYTICS_TOKEN_PATTERN = /^[A-Za-z0-9]{16,128}$/;
 
-export function normalizeCloudflareAnalyticsToken(value: unknown): string | null {
-  if (typeof value !== 'string') {
+export function normalizeCloudflareAnalyticsToken(
+  value: unknown
+): string | null {
+  if (typeof value !== "string") {
     return null;
   }
   const token = value.trim();

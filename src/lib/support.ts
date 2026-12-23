@@ -7,19 +7,19 @@
 const TELEGRAM_USERNAME_PATTERN = /^[A-Za-z0-9][A-Za-z0-9_]{4,31}$/;
 
 export const TELEGRAM_SUPPORT_COPY = {
-  heading: 'Have a question or feedback?',
+  heading: "Have a question or feedback?",
   description:
-    'Found an issue in a guide, have a topic you would like covered, or want to share a suggestion? Get in touch on Telegram.',
-  cta: 'Contact me on Telegram',
+    "Found an issue in a guide, have a topic you would like covered, or want to share a suggestion? Get in touch on Telegram.",
+  cta: "Contact me on Telegram",
   reminder:
-    'For your privacy, do not send confidential information through Telegram. This includes passwords, API keys, private source code, customer data, and bank credentials.',
+    "For your privacy, do not send confidential information through Telegram. This includes passwords, API keys, private source code, customer data, and bank credentials.",
 } as const;
 
 export function normalizeTelegramUsername(value: unknown): string | null {
-  if (typeof value !== 'string') {
+  if (typeof value !== "string") {
     return null;
   }
-  const username = value.trim().replace(/^@/, '');
+  const username = value.trim().replace(/^@/, "");
   return TELEGRAM_USERNAME_PATTERN.test(username) ? username : null;
 }
 

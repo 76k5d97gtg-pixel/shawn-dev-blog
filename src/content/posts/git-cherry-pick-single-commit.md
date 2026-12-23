@@ -18,9 +18,9 @@ For a single, ordinary commit, use `git cherry-pick`.
 
 ## Merge vs. cherry-pick
 
-| Goal | Command |
-| --- | --- |
-| Integrate another branch's history | `git merge` |
+| Goal                                       | Command           |
+| ------------------------------------------ | ----------------- |
+| Integrate another branch's history         | `git merge`       |
 | Apply the changes from one selected commit | `git cherry-pick` |
 
 Merging a commit by its SHA still integrates its history. It does not
