@@ -1,0 +1,122 @@
+---
+import {
+  TELEGRAM_SUPPORT_COPY,
+  buildTelegramProfileUrl,
+  normalizeTelegramUsername,
+} from '../lib/support';
+
+interface Props {
+  variant?: 'floating' | 'section' | 'footer';
+  /** Optional override for tests. Defaults to PUBLIC_TELEGRAM_USERNAME. */
+  username?: string | null;
+}
+
+const { variant = 'floating', username: usernameProp } = Astro.props;
+const configuredUsername =
+  usernameProp !== undefined
+    ? usernameProp
+    : import.meta.env.PUBLIC_TELEGRAM_USERNAME;
+const username = normalizeTelegramUsername(configuredUsername);
+const url = buildTelegramProfileUrl(username);
+const newTabLabel = ' (opens in a new tab)';
+---
+
+{
+  url && variant === 'floating' && (
+    <>
+      <a
+        id="telegram-floating-contact"
+        href={url}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`${TELEGRAM_SUPPORT_COPY.cta} (opens in a new tab)`}
+        aria-describedby="telegram-floating-reminder"
+        title={`${TELEGRAM_SUPPORT_COPY.cta} — do not send confidential information`}
+        data-testid="telegram-floating"
+        class="telegram-floating"
+      >
+        <svg viewBox="0 0 24 24" class="telegram-icon-svg" fill="currentColor" aria-hidden="true">
+          <path d="M21.9 4.3 18.7 19.5c-.2 1.1-1 1.4-1.9.9l-5.2-3.9-2.5 2.4c-.3.3-.5.5-1 .5l.4-5.4 9.8-8.9c.4-.4-.1-.6-.6-.3L6.6 12.2 1.3 10.6c-1.1-.3-1.1-1.2.2-1.8L20.6 2.4c1-.4 1.9.2 1.3 1.9Z" />
+        </svg>
+        <span class="telegram-floating-label">Telegram</span>
+      </a>
+      <span id="telegram-floating-reminder" class="sr-only">
+        {TELEGRAM_SUPPORT_COPY.reminder}
+      </span>
+    </>
+  )
+}
+
+{
+  url && variant === 'section' && (
+    <section
+      id="telegram-support"
+      class="telegram-section"
+      aria-labelledby="telegram-support-heading"
+      data-testid="telegram-support"
+    >
+      <div class="telegram-card">
+        <div class="telegram-card-main">
+          <div class="telegram-card-intro">
+            <span class="telegram-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M21.9 4.3 18.7 19.5c-.2 1.1-1 1.4-1.9.9l-5.2-3.9-2.5 2.4c-.3.3-.5.5-1 .5l.4-5.4 9.8-8.9c.4-.4-.1-.6-.6-.3L6.6 12.2 1.3 10.6c-1.1-.3-1.1-1.2.2-1.8L20.6 2.4c1-.4 1.9.2 1.3 1.9Z" />
+              </svg>
+            </span>
+            <div>
+              <p class="telegram-kicker">Customer support</p>
+              <h2 id="telegram-support-heading" class="telegram-heading">
+                {TELEGRAM_SUPPORT_COPY.heading}
+              </h2>
+              <p class="telegram-description">
+                {TELEGRAM_SUPPORT_COPY.description}
+              </p>
+            </div>
+          </div>
+
+          <a
+            href={url}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-describedby="telegram-support-reminder"
+            title={`${TELEGRAM_SUPPORT_COPY.cta} — opens in a new tab`}
+            data-testid="telegram-support-link"
+            class="telegram-button"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M21.9 4.3 18.7 19.5c-.2 1.1-1 1.4-1.9.9l-5.2-3.9-2.5 2.4c-.3.3-.5.5-1 .5l.4-5.4 9.8-8.9c.4-.4-.1-.6-.6-.3L6.6 12.2 1.3 10.6c-1.1-.3-1.1-1.2.2-1.8L20.6 2.4c1-.4 1.9.2 1.3 1.9Z" />
+            </svg>
+            {TELEGRAM_SUPPORT_COPY.cta}
+            <span class="sr-only">{newTabLabel}</span>
+          </a>
+        </div>
+
+        <div id="telegram-support-reminder" class="telegram-reminder">
+          <strong>Privacy reminder:</strong> {TELEGRAM_SUPPORT_COPY.reminder}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+{
+  url && variant === 'footer' && (
+    <>
+      <a
+        href={url}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-describedby="telegram-footer-reminder"
+        title={`${TELEGRAM_SUPPORT_COPY.cta} — opens in a new tab`}
+        data-testid="telegram-footer"
+        class="footer-telegram-link"
+      >
+        {TELEGRAM_SUPPORT_COPY.cta}
+        <span class="sr-only">{newTabLabel}</span>
+      </a>
+      <span id="telegram-footer-reminder" class="sr-only">
+        {TELEGRAM_SUPPORT_COPY.reminder}
+      </span>
+    </>
+  )
+}

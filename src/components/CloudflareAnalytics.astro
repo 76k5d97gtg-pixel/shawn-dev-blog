@@ -1,0 +1,31 @@
+---
+import {
+  CLOUDFLARE_WEB_ANALYTICS_SCRIPT,
+  buildCloudflareBeaconData,
+  normalizeCloudflareAnalyticsToken,
+} from '../lib/analytics';
+
+interface Props {
+  /** Optional override for tests. Defaults to PUBLIC_CLOUDFLARE_ANALYTICS_TOKEN. */
+  token?: string | null;
+}
+
+const configuredToken =
+  Astro.props.token !== undefined
+    ? Astro.props.token
+    : import.meta.env.PUBLIC_CLOUDFLARE_ANALYTICS_TOKEN;
+const analyticsToken = normalizeCloudflareAnalyticsToken(configuredToken);
+const beaconData = buildCloudflareBeaconData(analyticsToken);
+---
+
+{
+  analyticsToken && beaconData && (
+    <script
+      is:inline
+      defer
+      id="cloudflare-web-analytics"
+      src={CLOUDFLARE_WEB_ANALYTICS_SCRIPT}
+      data-cf-beacon={beaconData}
+    ></script>
+  )
+}
